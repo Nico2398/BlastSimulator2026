@@ -1,6 +1,8 @@
 import { defineConfig } from 'vitest/config';
+import { appVersion } from './scripts/lib/app-version.js';
 
 export default defineConfig({
+  define: { __APP_VERSION__: JSON.stringify(appVersion()) },
   build: {
     target: 'es2022',
     outDir: 'dist',
