@@ -4,6 +4,8 @@ name: "Release (Windows)"
 # on a Windows runner, then creates the tag and the GitHub release. Nothing is
 # published unless the launch test passes.
 on:
+  push:
+    branches: [claude/ecstatic-heisenberg-f7tpfb]
   workflow_dispatch:
     inputs:
       version:
