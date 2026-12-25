@@ -16,6 +16,10 @@ const MIME = {
   '.woff2': 'font/woff2',
 };
 
+// Hybrid-GPU laptops give Chromium the integrated chip by default, far too slow
+// for this scene. No effect on single-GPU machines.
+app.commandLine.appendSwitch('force_high_performance_gpu');
+
 protocol.registerSchemesAsPrivileged([
   { scheme: SCHEME, privileges: { standard: true, secure: true, supportFetchAPI: true, stream: true } },
 ]);
