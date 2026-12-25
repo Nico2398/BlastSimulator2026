@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: 'Version to publish, e.g. 0.2.0. Empty: the one in package.json.'
+        description: 'Version to publish, e.g. 0.2.0. Empty: package.json if unreleased, else the next patch.'
         required: false
         type: string
       ref:
@@ -59,8 +59,7 @@ jobs:
         env:
           INPUT_VERSION: ${{ inputs.version }}
         run: |
-          version="${INPUT_VERSION#v}"
-          version="${version:-$(node -p "require('./package.json').version")}"
+          version="$(node .packaging/desktop/resolve-version.cjs "$INPUT_VERSION")"
           if ! [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]; then
             echo "::error::'$version' is not a version such as 1.2.3"; exit 1
           fi
@@ -128,6 +127,8 @@ jobs:
 
       - name: Unzip and launch the game
         shell: bash
+        env:
+          VERSION: ${{ needs.build.outputs.version }}
         run: |
           7z x -oplay dl/*.zip > /dev/null
           node desktop/smoke.cjs play/BlastSimulator2026/BlastSimulator2026.exe

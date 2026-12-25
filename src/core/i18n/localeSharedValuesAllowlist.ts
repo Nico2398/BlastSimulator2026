@@ -26,9 +26,8 @@
 
 /** Dot-separated i18n keys allowed to hold byte-identical en/fr values. */
 export const LOCALE_SHARED_VALUE_ALLOWLIST: string[] = [
-  // ── Brand and version ──
+  // ── Brand ──
   'game.title',        // "BlastSimulator2026"
-  'game.version',      // "v0.1.0"
 
   // ── Format-only / symbol-only ──
   'hud.speed_x',           // "{speed}×"

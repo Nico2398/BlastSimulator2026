@@ -32,4 +32,11 @@ describe('release workflow', () => {
   it('refuses a version that is already tagged', () => {
     expect(jobs).toContain('git ls-remote --exit-code origin "refs/tags/v$version"');
   });
+
+  it('builds and launch-tests with the resolved version', () => {
+    expect(jobs).toContain('node .packaging/desktop/resolve-version.cjs "$INPUT_VERSION"');
+    expect(jobs).toContain('VERSION: ${{ steps.meta.outputs.version }}');
+    expect(jobs.slice(jobs.indexOf('\n  smoke:\n'), jobs.indexOf('\n  publish:\n')))
+      .toContain('VERSION: ${{ needs.build.outputs.version }}');
+  });
 });

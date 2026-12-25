@@ -1,6 +1,8 @@
 import { defineConfig } from 'vitest/config';
+import { appVersion } from './scripts/lib/app-version.js';
 
 export default defineConfig({
+  define: { __APP_VERSION__: JSON.stringify(appVersion()) },
   test: {
     include: [
       'tests/unit/**/*.test.ts',

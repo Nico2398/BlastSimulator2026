@@ -56,6 +56,13 @@ describe('MainMenu (12.8)', () => {
     menu.dispose();
   });
 
+  it('shows the version injected at build time', () => {
+    const menu = new MainMenu(container);
+    menu.show();
+    expect(container.textContent).toContain(`v${__APP_VERSION__} ·`);
+    menu.dispose();
+  });
+
   it('dispose() removes overlay from container', () => {
     const menu = new MainMenu(container);
     menu.show();

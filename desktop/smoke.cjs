@@ -1,5 +1,5 @@
 // Launches the packaged game, opens the tutorial and fails on any script or
-// asset error. Usage: node desktop/smoke.cjs <executable> [extra args...]
+// asset error, or when the menu does not show $VERSION (if set). Usage: node desktop/smoke.cjs <executable> [extra args...]
 const { spawn } = require('node:child_process');
 const fs = require('node:fs');
 const os = require('node:os');
@@ -44,6 +44,12 @@ async function main() {
     await page.reload();
 
     await hasText(page, 'sandbox');
+    // A ref older than the build-time version would ship a mislabelled game.
+    const { VERSION } = process.env;
+    const menu = await page.evaluate(() => document.body.innerText.toLowerCase());
+    if (VERSION && !menu.includes(`v${VERSION.toLowerCase()} ·`)) {
+      throw new Error(`the menu does not show version ${VERSION}`);
+    }
     // Hidden panels hold their own "tutorial" buttons: take the visible one.
     const tutorial = await page.waitForFunction(() =>
       [...document.querySelectorAll('button')].find(b => b.checkVisibility() && /tutorial/i.test(b.textContent)));

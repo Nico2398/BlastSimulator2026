@@ -24,9 +24,6 @@ export type OnTutorial = () => void;
 export type OnSandbox = () => void;
 export type OnLanguageChange = (lang: string) => void;
 
-/** Tracks package.json — bump alongside it. No build-time wiring; this is display-only. */
-const APP_VERSION = '0.1.0';
-
 export class MainMenu {
   private readonly overlay: HTMLElement;
   private readonly continueBtn: HTMLElement;
@@ -134,7 +131,7 @@ export class MainMenu {
     this.frPill.addEventListener('click', () => this.switchLanguage('fr'));
     langGroup.append(this.enPill, this.frPill);
     const versionEl = el('span', { attrs: { style: 'font:400 10px/1 var(--bsx-font-mono);color:var(--bsx-text-micro)' } });
-    this.locale.bindText(versionEl, 'ui.menu.version', { version: APP_VERSION });
+    this.locale.bindText(versionEl, 'ui.menu.version', { version: __APP_VERSION__ });
     localeRow.append(langGroup, versionEl);
 
     menuBox.append(wordmark, buttonCol, localeRow);

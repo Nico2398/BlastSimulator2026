@@ -1,6 +1,9 @@
 import type { probeUiActions, probeSelector } from '../ui/uiActionProbe.js';
 
 declare global {
+  /** The released version, injected by Vite (scripts/lib/app-version.ts). */
+  const __APP_VERSION__: string;
+
   interface Window {
     __gameConsole: (cmd: string) => import('../console/ConsoleRunner.js').CommandResult;
     __gameState: () => Record<string, unknown> | null;

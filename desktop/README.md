@@ -4,8 +4,14 @@
 
 GitHub → Actions → **Release (Windows)** → *Run workflow*. It builds the zip,
 launches it on a Windows runner, then creates the `v<version>` tag and the
-release. Inputs: `version` (empty: `package.json`), `ref` (default `main`),
-`prerelease`, `notes`. A version already tagged is refused.
+release. Inputs: `version`, `ref` (default `main`), `prerelease`, `notes`. A
+version already tagged is refused. An empty `version` publishes the ref's
+`package.json` version when it is ahead of every `vX.Y.Z` tag, otherwise the next
+patch after the highest one.
+
+The version is injected into the game at build time (`VERSION`, falling back to
+`package.json`), so no file needs editing. The launch test fails if the menu does
+not show it, which also refuses a `ref` older than this mechanism.
 
 ## Build by hand
 
