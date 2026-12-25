@@ -52,3 +52,6 @@ __pycache__/
 
 # Worktrees Claude Code creates for isolated sub-agents and workflows
 .claude/worktrees/
+
+# Desktop release build output
+release/
