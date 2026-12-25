@@ -7,7 +7,7 @@ cd "$(dirname "$0")/.."
 ELECTRON_VERSION=45.8.2
 PACKAGER_VERSION=20.3.1
 NAME=BlastSimulator2026
-VERSION=$(node -p "require('./package.json').version")
+VERSION=${VERSION:-$(node -p "require('./package.json').version")}
 OUT=$PWD/release
 ARCHIVE=$NAME-v$VERSION-win-x64.zip
 
