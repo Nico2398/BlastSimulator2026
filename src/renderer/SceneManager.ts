@@ -107,7 +107,7 @@ export class SceneManager {
     // --- Renderer ---
     // No `antialias: true` — useless behind a render target; SMAA runs on
     // the final composited output instead (#458 T5.1/D11).
-    this.renderer = new THREE.WebGLRenderer({ canvas });
+    this.renderer = new THREE.WebGLRenderer({ canvas, powerPreference: 'high-performance' });
     this.renderer.setSize(canvas.clientWidth, canvas.clientHeight, false);
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     this.syncOutlineViewport();
